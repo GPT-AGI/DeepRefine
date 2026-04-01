@@ -1,0 +1,6 @@
+SWC-107 Specific Guidance: For SWC-107 (Reentrancy), analysis must distinguish between theoretical CEI violations and exploitable state inconsistencies:
+State Dependency (TP): Flag instances where funds are sent before internal state updates (e.g., withdrawals) or where shared state remains stale during execution, allowing double-spending or logic manipulation (including Read-Only reentrancy).
+Conservation of Value (FP): Ignore reentrancy in "deposit" or "mint" logic where assets are pulled (e.g., transferFrom) before crediting. If reentrancy forces the attacker to pay multiple times to receive multiple credits, the contract's solvency is preserved.
+Target Analysis:
+Safe Targets (FP): Assume safety if the target is an immutable, non-callback contract (e.g., WETH, Precompiles) or a verified project-owned contract known to lack malicious hook logic.
+Risky Targets (TP): Flag calls as potentially unsafe if the target address is user-provided, if it uses a generic ERC20 interface (susceptible to ERC777 hooks or malicious implementations), or if it carries an arbitrary data payload.

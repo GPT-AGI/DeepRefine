@@ -1,0 +1,20 @@
+input example:
+{
+  "findings": [
+    {
+      "contract": "MasterChef",
+      "function": "setPoolStrategy",
+      "name": "reentrancy-no-eth",
+      "swc": "SWC-107-Reentrancy",
+      "source_code": "    function setPoolStrategy(uint256 _pid,address _strategy) public onlyOwner {\n        PoolInfo storage pool = poolInfo[_pid];\n        IStrategy(pool.strategy).harvest();\n        IStrategy(pool.strategy).withdrawAll(_strategy);        \n        pool.strategy = _strategy;\n    }\n",     
+    }
+  ]
+}
+
+output example:
+{
+  "contract": "MasterChef",
+  "function": "setPoolStrategy",
+  "result": "TP",
+  "reason": "The function violates the Checks-Effects-Interactions pattern by performing external calls (`harvest`, `withdrawAll`) before updating the critical state variable `pool.strategy`. A reentrancy attack during these calls can cause state desynchronization, where the contract records a strategy address that differs from the actual location of the funds, leading to permanent asset locking. Crucially, the `onlyOwner` modifier does not mitigate this architectural vulnerability; security audits must not rely on the assumption that the owner account is benevolent or secure from compromise, nor that the external strategy contract is trustworthy."
+}

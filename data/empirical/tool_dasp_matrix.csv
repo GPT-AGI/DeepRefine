@@ -1,0 +1,10 @@
+DASP,conkas,mythril,osiris,oyente,securify,slither
+DASP-1-reentrancy,39,88,0,0,0,644
+DASP-10-other,0,70,0,0,0,619
+DASP-2-access_control,0,66,0,0,14,40
+DASP-3-arithmetic,117,28,71,85,0,0
+DASP-4-unchecked_low_level_calls,1,0,0,0,1,135
+DASP-5-denial_of_service,0,18,0,0,1,112
+DASP-6-bad_randomness,0,48,0,0,0,367
+DASP-7-front_running,6,0,0,4,3,0
+DASP-8-time_manipulation,35,56,1,2,0,0

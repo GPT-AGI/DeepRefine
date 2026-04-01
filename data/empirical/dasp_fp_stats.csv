@@ -1,0 +1,10 @@
+DASP,FP_Count,TP_Count,Total_Count,FP_Rate,SWCs,Tools
+DASP-1-reentrancy,771,35,806,95.66%,SWC-107-Reentrancy,"conkas, mythril, slither"
+DASP-10-other,689,4,693,99.42%,"SWC-102-Outdated Compiler Version, SWC-108-State Variable Default Visibility, SWC-110-Assert Violation, SWC-119-Shadowing State Variables, SWC-131-Presence of unused variables","mythril, slither"
+DASP-6-bad_randomness,415,2,417,99.52%,SWC-120-Weak Sources of Randomness from Chain Attributes,"mythril, slither"
+DASP-3-arithmetic,301,8,309,97.41%,SWC-101-Integer Overflow and Underflow,"conkas, mythril, osiris, oyente"
+DASP-4-unchecked_low_level_calls,137,20,157,87.26%,SWC-104-Unchecked Call Return Value,"conkas, securify, slither"
+DASP-5-denial_of_service,131,2,133,98.50%,"SWC-113-DoS with Failed Call, SWC-128-DoS With Block Gas Limit","mythril, securify, slither"
+DASP-2-access_control,120,0,120,100.00%,"SWC-105-Unprotected Ether Withdrawal, SWC-112-Delegatecall to Untrusted Callee, SWC-115-Authorization through tx.origin, SWC-122-Lack of Proper Signature Verification, SWC-124-Write to Arbitrary Storage Location","mythril, securify, slither"
+DASP-8-time_manipulation,94,0,94,100.00%,SWC-116-Block values as a proxy for time,"conkas, mythril, osiris, oyente"
+DASP-7-front_running,13,0,13,100.00%,SWC-114-Transaction Order Dependence,"conkas, oyente, securify"

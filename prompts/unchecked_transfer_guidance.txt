@@ -1,0 +1,4 @@
+ * **SWC-104 Specific Guidance:** For SWC-104 (Unchecked Call Return Value), analysis depends on the type of external call:
+  - **Controlled ERC20 Interfaces:** If the external call uses an IERC20 interface but the address is controlled (not user-provided), assume the token follows standard ERC20 behavior and will not fail silently.
+  - **Project-Owned Contracts:** If the external call targets a contract owned by the same project and the concrete implementation exists in the codebase, analyze the actual implementation logic rather than making worst-case assumptions.
+  - **External Interfaces:** Only assume silent failure when dealing with external interfaces where the concrete implementation is not provided in the codebase and the contract is not project-owned.

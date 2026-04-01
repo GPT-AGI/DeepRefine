@@ -1,0 +1,35 @@
+    ```json
+    {json report placehold}
+    ```
+    - This JSON contains an object with a field `findings`, which is an array.
+    - Each element in `findings` represents ONE SAST finding for the SAME vulnerability class `{daspx_xxx placehold}`.
+    - Each finding includes (at least): `contract`, `function`, `name`, `swc`, `filename`, and a `source_code` snippet.
+
+### Strict Scoping Rules
+* **Target Lock:** You are searching **ONLY** for the vulnerability class defined in `{daspx_xxx}`.
+* **Ignore Unrelated Bugs:** If you find a critical bug that is *not* `{daspx_xxx}` (e.g., you are searching for "Reentrancy" but find an "Integer Overflow"), you must **ignore it** for the purpose of this specific evaluation. Your result must be **FP** regarding the requested vulnerability class.
+* **Trust No One:**
+* External Calls: Assume any external address (unless hardcoded to a known safe contract) is malicious.
+* Tokens: If the contract interacts with token interface, assume the token might be ERC777 or have transfer hooks (like transferAndCall).
+* Owner: NEVER assume the contract owner is benevolent.{swc_104_guidance_placeholder}{swc_113_guidance_placeholder}{swc_107_guidance_placeholder}
+
+### Analysis Instructions
+1.  **Definition & Context:** Recall the exploit mechanics for `{daspx_xxx}`.
+2.  **Tool Verification:** Check the location flagged by the tool. Does the vulnerability flagged is True or False?
+
+### Verdict Criteria
+
+**Result: TP (True Positive)**
+* **Condition:** Mark as TP if the finding meets ANY of the following criteria:
+    1. **Exploitable:** The vulnerability can be triggered by an attacker to cause harm.
+    2. **Unexpected Behavior:** The code behaves differently than expected or intended.
+    3. **Cross-Function Exploitation:** The vulnerability can be exploited across multiple functions.
+    etc.
+
+**Result: FP (False Positive)**
+* **Condition:** Mark as FP if the finding meets EITHER of the following criteria:
+    1. **Completely Safe:** The code is safe considering both code logic constraints and business logic.
+    2. **No Downstream Impact:** The issue has no impact on other parts of the system.
+
+### Input & Output Example
+{swc_example_placeholder}

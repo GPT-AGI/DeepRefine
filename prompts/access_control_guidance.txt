@@ -1,0 +1,21 @@
+For SWC-113 (DoS with Failed Call), a finding is a True Positive (TP) only if the denial of service is practically exploitable and persistent. Use the following criteria to filter out False Positives:
+
+1. Isolation & Attribution (Loop Source):
+
+User-Isolated: If the loop iterates over data provided by the caller (calldata), failures only affect the caller. (Result: FP)
+
+Shared State: The loop must iterate over a shared, persistent data structure (e.g., a global list of users) to be considered a vulnerability.
+
+2. Trust Model (Target Logic):
+
+Trusted Components: Calls to contracts defined as part of the core system (Vaults, Strategies, Oracles set by Admin) are assumed to function correctly. Reverts here are system failures, not exploits. (Result: FP)
+
+Safety Reverts: If a revert is necessary to prevent invalid state (e.g., transferFrom failing due to lack of funds), it is a safety feature, not a bug. (Result: FP)
+
+3. Practical Exploitability (The "Realism" Check):
+
+Speculative Failures: If the finding relies on "what if the standard ERC20 token behaves maliciously" or "what if the admin configures a broken address," and there is no evidence of such intent or capability, it is not a vulnerability. (Result: FP)
+
+Gas Limits: For loops, simply saying "it might run out of gas" is insufficient. There must be a proof that an attacker can cheaply inflate the array length to a point where the block gas limit is exceeded before any economic mitigation (like fees) kicks in.
+
+Demonstrable Attack: To be a TP, you must be able to articulate: "An external attacker can force the loop to revert by doing X, thereby permanently blocking feature Y for all other users." If you cannot confirm "X" is possible, it is an FP.

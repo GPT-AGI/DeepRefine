@@ -1,0 +1,40 @@
+input example1:
+{
+  "findings": [
+    {
+      "contract": "MasterChef",
+      "function": "setPoolStrategy",
+      "name": "reentrancy-no-eth",
+      "swc": "SWC-107-Reentrancy",
+      "source_code": "    function setPoolStrategy(uint256 _pid,address _strategy) public onlyOwner {\n        PoolInfo storage pool = poolInfo[_pid];\n        IStrategy(pool.strategy).harvest();\n        IStrategy(pool.strategy).withdrawAll(_strategy);        \n        pool.strategy = _strategy;\n    }\n",     
+    }
+  ]
+}
+
+output example1:
+{
+  "contract": "MasterChef",
+  "function": "setPoolStrategy",
+  "result": "TP",
+  "reason": "The function violates the Checks-Effects-Interactions pattern by performing external calls (`harvest`, `withdrawAll`) before updating the critical state variable `pool.strategy`. A reentrancy attack during these calls can cause state desynchronization, where the contract records a strategy address that differs from the actual location of the funds, leading to permanent asset locking. Crucially, the `onlyOwner` modifier does not mitigate this architectural vulnerability; security audits must not rely on the assumption that the owner account is benevolent or secure from compromise, nor that the external strategy contract is trustworthy."
+}
+
+input example2:
+{
+  "findings": [
+    {
+      "contract": "ACOToken",
+      "function": "mint",
+      "name": "reentrancy-benign",
+      "filename": "Dapp_dataset/positive/DAppSCAN-source/contracts/openzeppelin-ACO_Protocol/aco-36bcab024c9781d799381f8f973e99fd5b0f4d2d/smart-contracts/contracts/core/ACOToken.sol",
+      "swc": "SWC-107-Reentrancy",
+      "source_code": "    function mint(uint256 collateralAmount) external {\n        address _collateral = collateral();\n        require(!_isEther(_collateral), \"ACOToken::mint: Invalid call\");\n        \n        _transferFromERC20(_collateral, msg.sender, address(this), collateralAmount);\n        _mintToken(msg.sender, collateralAmount);\n    }\n"
+    }
+  ]
+}
+
+output example2:
+{
+  "result": "FP",
+  "reason": "This is a False Positive (Benign Reentrancy). While the contract allows reentrancy (Interaction before Effect), it enforces a strict 'Conservation of Value'. Every single call to `mint`, including reentrant ones, forces the execution of `transferFrom` (payment) before `_mintToken` (issuance). If an attacker re-enters to trigger the logic twice, they are mathematically forced to transfer the collateral twice. Since the attacker pays 2x funds to receive 2x tokens, the contract's solvency is preserved, no funds are stolen, and the internal accounting remains correct. A vulnerability requires a mismatch between assets and accounting (e.g., paying 1x to get 2x), which does not happen here."
+}

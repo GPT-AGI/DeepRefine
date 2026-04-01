@@ -1,0 +1,19 @@
+input example:
+{
+  "findings": [
+    {
+      "contract": "Exchange",
+      "function": "validateOrderParam",
+      "swc": "SWC-113-DoS with Failed Call",
+      "source_code": "    function validateOrderParam(IPerpetual perpetual, LibOrder.OrderParam memory orderParam)\n        internal\n        view\n        returns (bytes32)\n    {\n        address broker = perpetual.currentBroker(orderParam.trader);\n        require(broker == msg.sender, \"invalid broker\");\n        require(orderParam.getOrderVersion() == 2, \"unsupported version\");\n        require(orderParam.getExpiredAt() >= block.timestamp, \"order expired\");\n\n        bytes32 orderHash = orderParam.getOrderHash(address(perpetual), broker);\n        require(orderParam.signature.isValidSignature(orderHash, orderParam.trader), \"invalid signature\");\n        require(filled[orderHash] < orderParam.amount, \"fullfilled order\");\n\n        return orderHash;\n    }\n",
+    }
+  ]
+}
+
+output example:
+{
+  "contract": "Exchange",
+  "function": "validateOrderParam",
+  "result": "FP",
+  "reason": "The 'perpetual' contract address is passed as a parameter (`_perpetual`) by the caller to the `matchOrders` function. The Exchange contract does not iterate over a shared list of perpetuals; it acts statelessly on the input provided. If the provided perpetual contract is malicious or reverts, it only causes the specific transaction of that caller to fail. This failure is isolated and does not block other users from trading on valid perpetual contracts, nor does it affect the availability of the Exchange contract itself."
+}

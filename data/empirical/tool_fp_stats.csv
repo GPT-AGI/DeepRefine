@@ -1,0 +1,7 @@
+Tool,FP_Count,TP_Count,Total_Count,FP_Rate
+slither,1917,63,1980,96.82%
+mythril,374,0,374,100.00%
+conkas,198,0,198,100.00%
+oyente,91,3,94,96.81%
+osiris,72,5,77,93.51%
+securify,19,0,19,100.00%

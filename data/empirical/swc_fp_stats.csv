@@ -1,0 +1,19 @@
+SWC,FP_Count,FP_Rate,Tools
+SWC-107-Reentrancy,771,28.87%,"conkas, mythril, slither"
+SWC-120-Weak Sources of Randomness from Chain Attributes,415,15.54%,"mythril, slither"
+SWC-101-Integer Overflow and Underflow,301,11.27%,"conkas, mythril, osiris, oyente"
+SWC-131-Presence of unused variables,283,10.60%,slither
+SWC-119-Shadowing State Variables,260,9.73%,slither
+SWC-104-Unchecked Call Return Value,137,5.13%,"conkas, securify, slither"
+SWC-113-DoS with Failed Call,102,3.82%,"mythril, slither"
+SWC-116-Block values as a proxy for time,94,3.52%,"conkas, mythril, osiris, oyente"
+SWC-110-Assert Violation,70,2.62%,mythril
+SWC-108-State Variable Default Visibility,56,2.10%,slither
+SWC-115-Authorization through tx.origin,39,1.46%,"mythril, slither"
+SWC-105-Unprotected Ether Withdrawal,35,1.31%,slither
+SWC-128-DoS With Block Gas Limit,29,1.09%,"securify, slither"
+SWC-124-Write to Arbitrary Storage Location,24,0.90%,mythril
+SWC-102-Outdated Compiler Version,20,0.75%,slither
+SWC-122-Lack of Proper Signature Verification,14,0.52%,securify
+SWC-114-Transaction Order Dependence,13,0.49%,"conkas, oyente, securify"
+SWC-112-Delegatecall to Untrusted Callee,8,0.30%,"mythril, slither"

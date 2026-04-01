@@ -1,0 +1,19 @@
+SWC,conkas,mythril,osiris,oyente,securify,slither
+SWC-101-Integer Overflow and Underflow,117,28,71,85,0,0
+SWC-102-Outdated Compiler Version,0,0,0,0,0,20
+SWC-104-Unchecked Call Return Value,1,0,0,0,1,135
+SWC-105-Unprotected Ether Withdrawal,0,0,0,0,0,35
+SWC-107-Reentrancy,39,88,0,0,0,644
+SWC-108-State Variable Default Visibility,0,0,0,0,0,56
+SWC-110-Assert Violation,0,70,0,0,0,0
+SWC-112-Delegatecall to Untrusted Callee,0,4,0,0,0,4
+SWC-113-DoS with Failed Call,0,18,0,0,0,84
+SWC-114-Transaction Order Dependence,6,0,0,4,3,0
+SWC-115-Authorization through tx.origin,0,38,0,0,0,1
+SWC-116-Block values as a proxy for time,35,56,1,2,0,0
+SWC-119-Shadowing State Variables,0,0,0,0,0,260
+SWC-120-Weak Sources of Randomness from Chain Attributes,0,48,0,0,0,367
+SWC-122-Lack of Proper Signature Verification,0,0,0,0,14,0
+SWC-124-Write to Arbitrary Storage Location,0,24,0,0,0,0
+SWC-128-DoS With Block Gas Limit,0,0,0,0,1,28
+SWC-131-Presence of unused variables,0,0,0,0,0,283
